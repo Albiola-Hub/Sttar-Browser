@@ -7,10 +7,6 @@ on:
 permissions:
   contents: write
 
-defaults:
-  run:
-    working-directory: Sttar-Browser-2
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,7 +32,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Sttar-Browser-2.0-APK
-          path: Sttar-Browser-2/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -46,5 +42,5 @@ jobs:
         with:
           tag_name: sttar-browser-${{ github.run_number }}
           name: Sttar Browser 2.0 build ${{ github.run_number }}
-          files: Sttar-Browser-2/app/build/outputs/apk/debug/app-debug.apk
+          files: app/build/outputs/apk/debug/app-debug.apk
           generate_release_notes: true
